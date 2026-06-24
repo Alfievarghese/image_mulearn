@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Chromatic Atlas is a JavaScript-powered editorial image gallery with filters, search, favorites, shuffle, and a lightbox."
+    />
+    <title>Chromatic Atlas | Image Gallery</title>
+    <link
+      rel="icon"
+      href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="%23ff715b"/><text x="50%" y="56%" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="%23050709">CA</text></svg>'
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Chromatic Atlas home">
+        <span class="brand-mark">CA</span>
+        <span>Chromatic Atlas</span>
+      </a>
+      <nav class="top-nav" aria-label="Gallery sections">
+        <a href="#gallery">Gallery</a>
+        <a href="#collection">Collection</a>
+        <a href="#credits">Credits</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="deck">Curated image gallery</p>
+          <h1 id="page-title">Images sorted by mood, light, and strange little details.</h1>
+          <p class="intro">
+            Filter the archive, search the captions, favorite your best frames, and open each photograph in a focused lightbox.
+          </p>
+        </div>
+
+        <article class="feature-frame" id="featured-card" aria-live="polite">
+          <div class="feature-media">
+            <img id="featured-image" alt="" />
+            <button class="ghost-button image-action" id="open-featured" type="button">Open</button>
+          </div>
+          <div class="feature-caption">
+            <span id="featured-category"></span>
+            <h2 id="featured-title"></h2>
+            <p id="featured-description"></p>
+          </div>
+        </article>
+
+        <aside class="control-panel" aria-label="Gallery controls">
+          <label class="search-box">
+            <span>Search</span>
+            <input id="search-input" type="search" placeholder="Search by mood, place, or tone" autocomplete="off" />
+          </label>
+
+          <div class="filter-group" aria-label="Category filters">
+            <button class="filter-button active" type="button" data-filter="All">All</button>
+            <button class="filter-button" type="button" data-filter="Neon">Neon</button>
+            <button class="filter-button" type="button" data-filter="Still">Still</button>
+            <button class="filter-button" type="button" data-filter="Wild">Wild</button>
+            <button class="filter-button" type="button" data-filter="Urban">Urban</button>
+          </div>
+
+          <div class="panel-actions">
+            <button class="primary-button" id="shuffle-button" type="button">Shuffle</button>
+            <button class="ghost-button" id="favorite-featured" type="button">Favorite</button>
+          </div>
+
+          <div class="archive-note">
+            <span id="visible-count">0</span>
+            <p>frames currently in view</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="gallery-shell" id="gallery" aria-labelledby="gallery-title">
+        <div class="section-heading">
+          <p>Collection</p>
+          <h2 id="gallery-title">Choose a frame. The atlas reshapes itself around your selection.</h2>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+        <p class="empty-state" id="empty-state" hidden>No matching frames. Try another mood or search term.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="credits">
+      <span>Built for #cl-web-imagegallery</span>
+      <span>JavaScript loops, functions, conditionals, events, and DOM updates.</span>
+    </footer>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image preview">
+      <button class="close-button" id="close-lightbox" type="button" aria-label="Close preview">Close</button>
+      <button class="lightbox-step previous" id="previous-image" type="button" aria-label="Previous image"></button>
+      <figure class="lightbox-card">
+        <img id="lightbox-image" alt="" />
+        <figcaption>
+          <span id="lightbox-category"></span>
+          <h2 id="lightbox-title"></h2>
+          <p id="lightbox-description"></p>
+        </figcaption>
+      </figure>
+      <button class="lightbox-step next" id="next-image" type="button" aria-label="Next image"></button>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
